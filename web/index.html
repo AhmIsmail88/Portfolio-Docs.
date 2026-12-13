@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow" id="location"></p>
+    <h1 id="name"></h1>
+    <p class="role" id="title"></p>
+    <div class="actions">
+      <a class="btn primary" id="cv-btn" download hidden>Download CV</a>
+      <a class="btn" href="#projects">View work</a>
+    </div>
+    <ul class="contact" id="contact"></ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="about">
+    <h2>About</h2>
+    <p id="about"></p>
+    <ul class="skills" id="skills"></ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer class="wrap foot"><span id="foot"></span></footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet">
+    <button class="close" id="modal-close" aria-label="Close">&times;</button>
+    <h3 id="m-title"></h3>
+    <p class="meta" id="m-meta"></p>
+    <p id="m-desc"></p>
+    <div class="tabs" id="m-tabs"></div>
+    <div class="gallery" id="m-gallery"></div>
+  </div>
+</div>
+
+<div class="viewer" id="viewer" hidden>
+  <button class="close" id="v-close" aria-label="Close">&times;</button>
+  <button class="nav prev" id="v-prev" aria-label="Previous">&#8249;</button>
+  <div class="frame"><img id="v-img" alt=""><div class="shield"></div></div>
+  <button class="nav next" id="v-next" aria-label="Next">&#8250;</button>
+  <p class="count" id="v-count"></p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

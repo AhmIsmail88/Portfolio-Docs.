@@ -1,0 +1,11 @@
+{
+  "name": "Your Name",
+  "title": "Architectural & Shop Drawing Engineer",
+  "location": "Cairo, Egypt",
+  "about": "Write two or three lines about yourself here: your experience, the kind of projects you work on, and what you are good at.",
+  "skills": ["AutoCAD", "Revit", "3ds Max", "SketchUp", "Shop Drawings", "Site Supervision"],
+  "email": "you@example.com",
+  "phone": "",
+  "linkedin": "",
+  "watermark": "Your Name - Portfolio"
+}
