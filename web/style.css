@@ -133,14 +133,29 @@ section { padding: 120px 0 0; }
 /* contact */
 .contact { padding-bottom: 40px; }
 .big { font: 600 clamp(2.4rem, 6.5vw, 5.4rem)/1 var(--display); letter-spacing: -.04em; margin: 0 0 40px; }
-.mail {
-  display: inline-block; font: 500 clamp(1.2rem, 3vw, 2rem) var(--display); border-bottom: 2px solid var(--accent);
-  padding-bottom: 4px; transition: color .2s;
+.c-sub { color: var(--muted); font-size: 1.08rem; max-width: 520px; margin: -16px 0 40px; }
+.c-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.c-card {
+  display: flex; align-items: center; gap: 16px; padding: 20px 22px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line); transition: all .25s var(--ease);
 }
-.mail:hover { color: var(--accent); }
-.contact-list { list-style: none; padding: 0; margin: 36px 0 0; display: flex; gap: 28px; flex-wrap: wrap; color: var(--muted); }
-.contact-list a:hover { color: var(--text); }
-
+.c-card:hover { border-color: var(--line-2); background: var(--surface-2); transform: translateY(-2px); }
+.c-ic { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.c-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.c-label { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.c-val { font-weight: 500; font-size: 1.02rem; overflow-wrap: anywhere; }
+.c-arrow { color: var(--muted); transition: transform .25s var(--ease), color .25s; }
+.c-card:hover .c-arrow { color: var(--text); transform: translateX(3px); }
+.c-card.wa { background: rgba(37, 211, 102, .08); border-color: rgba(37, 211, 102, .28); }
+.c-card.wa:hover { background: rgba(37, 211, 102, .14); border-color: rgba(37, 211, 102, .5); }
+.c-card.wa .c-ic { background: #25d366; border-color: #25d366; color: #fff; }
+.c-card.wa .c-val { color: #6ee7a0; }
+.wa-fab {
+  position: fixed; right: 24px; bottom: 24px; z-index: 35; width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-items: center; background: #25d366; color: #fff;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, .35); transition: transform .25s var(--ease);
+}
+.wa-fab:hover { transform: scale(1.08); }
 .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 48px 0; margin-top: 80px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
 .foot a:hover { color: var(--text); }
 
@@ -223,3 +238,6 @@ img, .thumb, .card .img { -webkit-user-drag: none; user-select: none; -webkit-to
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* keep footer link clear of the WhatsApp button */
+.foot { padding-right: 90px; }

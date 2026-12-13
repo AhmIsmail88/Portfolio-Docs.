@@ -46,14 +46,31 @@
   // about + contact
   $("about-text").textContent = s.about || "";
   (s.skills || []).forEach((k) => $("skills").append(el("li", null, k)));
-  if (s.email) { $("mail").textContent = s.email; $("mail").href = `mailto:${s.email}`; }
-  const addContact = (label, href) => {
-    const li = el("li"); const a = el("a", null, label); a.href = href;
-    if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
-    li.append(a); $("contact-list").append(li);
+  // contact cards
+  const ICON = {
+    mail: '<path d="M4 6h16v12H4z M4 7l8 6 8-6"/>',
+    phone: '<path d="M6.6 3h3l1.5 4.5-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4.5 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z"/>',
+    in: '<path d="M5 9v10 M5 5.5v.01 M10 19v-6a3 3 0 0 1 6 0v6 M10 10v9"/>',
+    wa: '<path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z"/>',
   };
-  [].concat(s.phone || []).forEach((ph) => addContact(ph, `tel:${ph.replace(/\s/g, "")}`));
-  if (s.linkedin) addContact("LinkedIn ↗", s.linkedin);
+  const card = (kind, label, value, href, extra = "") => {
+    const a = el("a", `c-card ${extra}`.trim()); a.href = href;
+    if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
+    a.innerHTML = `<span class="c-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[kind]}</svg></span>`;
+    const txt = el("span", "c-txt");
+    txt.append(el("span", "c-label", label), el("span", "c-val", value));
+    a.append(txt, el("span", "c-arrow", href.startsWith("http") ? "↗" : "→"));
+    $("c-grid").append(a);
+  };
+  const digits = (n) => n.replace(/[^\d]/g, "");
+  const country = (n) => (n.startsWith("+20") ? "Egypt" : n.startsWith("+966") ? "KSA" : "");
+  const waLink = (n) => `https://wa.me/${digits(n)}${s.whatsapp_message ? `?text=${encodeURIComponent(s.whatsapp_message)}` : ""}`;
+  const whatsapp = [].concat(s.whatsapp || []);
+  whatsapp.forEach((n) => card("wa", `WhatsApp${country(n) ? " · " + country(n) : ""}`, "Start a chat", waLink(n), "wa"));
+  if (s.email) card("mail", "Email", s.email, `mailto:${s.email}`);
+  [].concat(s.phone || []).forEach((ph) => card("phone", `Phone${country(ph) ? " · " + country(ph) : ""}`, ph, `tel:+${digits(ph)}`));
+  if (s.linkedin) card("in", "LinkedIn", "View profile", s.linkedin);
+  if (whatsapp.length) { const f = $("wa-fab"); f.href = waLink(whatsapp[0]); f.hidden = false; }
   $("foot").textContent = `© ${new Date().getFullYear()} ${s.name}. All work shown is for viewing only.`;
 
   // project grid
