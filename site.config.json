@@ -1,18 +1,19 @@
 {
-  "name": "Your Name",
-  "title": "Architectural & Shop Drawing Engineer",
-  "tagline": "Turning design intent into buildable, coordinated drawings and delivering them on site.",
-  "location": "Cairo, Egypt",
+  "name": "Ahmed Ismail Soliman Mohamed",
+  "title": "Chief Mechanical Engineer, Technical Office",
+  "availability": "Open to Team Leader or Technical Office Manager roles",
+  "tagline": "Leading mechanical technical office work, from shop drawings and coordination to submittals and site delivery.",
+  "location": "Cairo, Egypt · Madinah, KSA",
   "about": "Write two or three lines about yourself here: your experience, the kind of projects you work on, and what you are good at.",
   "stats": [
     { "value": "5+", "label": "Years of experience" },
     { "value": "30+", "label": "Projects delivered" },
     { "value": "1,000+", "label": "Drawings issued" }
   ],
-  "skills": ["AutoCAD", "Revit", "3ds Max", "SketchUp", "Navisworks", "Shop Drawings", "Coordination", "Site Supervision"],
-  "email": "you@example.com",
-  "phone": "",
-  "linkedin": "",
-  "watermark": "Your Name",
+  "skills": ["AutoCAD", "Revit MEP", "Navisworks", "HVAC", "Plumbing", "Fire Fighting", "Shop Drawings", "Coordination", "Submittals", "Site Supervision"],
+  "email": "ahmed.hassanin_88@outlook.com",
+  "phone": ["+20 100 770 0288", "+966 53 481 3804"],
+  "linkedin": "https://www.linkedin.com/in/ahmed-ismail-soliman",
+  "watermark": "Ahmed Ismail Soliman",
   "cv_url": ""
 }

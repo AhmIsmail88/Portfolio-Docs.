@@ -21,6 +21,7 @@
   $("title").textContent = s.title || "";
   $("tagline").textContent = s.tagline || "";
   $("location").textContent = s.location || "";
+  if (s.availability) { $("avail").textContent = s.availability; $("avail").hidden = false; }
   (s.stats || []).forEach((st) => {
     const d = el("div");
     d.append(el("dt", null, st.value), el("dd", null, st.label));
@@ -51,7 +52,7 @@
     if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
     li.append(a); $("contact-list").append(li);
   };
-  if (s.phone) addContact(s.phone, `tel:${s.phone.replace(/\s/g, "")}`);
+  [].concat(s.phone || []).forEach((ph) => addContact(ph, `tel:${ph.replace(/\s/g, "")}`));
   if (s.linkedin) addContact("LinkedIn ↗", s.linkedin);
   $("foot").textContent = `© ${new Date().getFullYear()} ${s.name}. All work shown is for viewing only.`;
 
