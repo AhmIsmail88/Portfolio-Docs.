@@ -7,91 +7,133 @@
     return n;
   };
   const bg = (n, url) => { n.style.backgroundImage = `url("${url}")`; return n; };
+  const pad = (n) => String(n).padStart(2, "0");
 
   const data = await (await fetch("data.json", { cache: "no-cache" })).json();
   const s = data.site;
+  const projects = data.projects;
 
-  document.title = `${s.name} | Portfolio`;
+  // header + hero
+  document.title = `${s.name} | ${s.title || "Portfolio"}`;
+  $("brand-name").textContent = s.name;
+  $("initials").textContent = s.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
   $("name").textContent = s.name;
   $("title").textContent = s.title || "";
+  $("tagline").textContent = s.tagline || "";
   $("location").textContent = s.location || "";
-  $("about").textContent = s.about || "";
-  $("foot").textContent = `© ${new Date().getFullYear()} ${s.name}. All work shown is for viewing only.`;
+  (s.stats || []).forEach((st) => {
+    const d = el("div");
+    d.append(el("dt", null, st.value), el("dd", null, st.label));
+    $("stats").append(d);
+  });
+  if (data.cv) document.querySelectorAll(".cv-btn").forEach((b) => { b.href = data.cv; b.hidden = false; });
+
+  const top = $("top");
+  const onScroll = () => top.classList.toggle("scrolled", scrollY > 20);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // about + contact
+  $("about-text").textContent = s.about || "";
   (s.skills || []).forEach((k) => $("skills").append(el("li", null, k)));
-
-  const contact = $("contact");
-  const addContact = (text, href) => {
-    if (!text) return;
-    const li = el("li"); const a = el("a", null, text); a.href = href; li.append(a); contact.append(li);
+  if (s.email) { $("mail").textContent = s.email; $("mail").href = `mailto:${s.email}`; }
+  const addContact = (label, href) => {
+    const li = el("li"); const a = el("a", null, label); a.href = href;
+    if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
+    li.append(a); $("contact-list").append(li);
   };
-  addContact(s.email, `mailto:${s.email}`);
-  addContact(s.phone, `tel:${(s.phone || "").replace(/\s/g, "")}`);
-  if (s.linkedin) addContact("LinkedIn", s.linkedin);
-
-  if (data.cv) { const b = $("cv-btn"); b.href = data.cv; b.hidden = false; }
+  if (s.phone) addContact(s.phone, `tel:${s.phone.replace(/\s/g, "")}`);
+  if (s.linkedin) addContact("LinkedIn ↗", s.linkedin);
+  $("foot").textContent = `© ${new Date().getFullYear()} ${s.name}. All work shown is for viewing only.`;
 
   // project grid
-  const grid = $("grid");
-  data.projects.forEach((p) => {
-    const card = el("button", "card");
-    card.append(bg(el("div", "img"), p.cover));
-    const body = el("div", "body");
-    body.append(el("h3", null, p.title || p.slug));
-    body.append(el("p", "meta", [p.location, p.year].filter(Boolean).join(" · ")));
-    const tags = el("div", "tags");
-    Object.values(p.galleries).forEach((g) => tags.append(el("span", null, g.label)));
-    body.append(tags);
-    card.append(body);
-    card.onclick = () => openProject(p);
-    grid.append(card);
+  $("count").textContent = `${pad(projects.length)} project${projects.length === 1 ? "" : "s"}`;
+  projects.forEach((p, i) => {
+    const card = el("button", "card reveal");
+    const img = el("div", "img"); img.append(bg(el("div"), p.cover));
+    const info = el("div", "info");
+    const left = el("div");
+    left.append(el("h3", null, p.title || p.slug));
+    left.append(el("p", "meta", [p.location, p.year].filter(Boolean).join(" — ")));
+    const chips = el("div", "chips");
+    Object.values(p.galleries).forEach((g) => chips.append(el("span", null, g.label)));
+    left.append(chips);
+    info.append(left, el("span", "idx", pad(i + 1)));
+    card.append(img, info);
+    card.onclick = () => openProject(p, i);
+    $("grid").append(card);
   });
 
-  // project modal
-  const modal = $("modal");
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach((n) => io.observe(n));
+
+  // project page
+  const page = $("project");
   let current = [];
-  function openProject(p) {
-    $("m-title").textContent = p.title || p.slug;
-    $("m-meta").textContent = [p.role, p.location, p.year].filter(Boolean).join(" · ");
-    $("m-desc").textContent = p.description || "";
-    const tabs = $("m-tabs"); tabs.innerHTML = "";
-    Object.values(p.galleries).forEach((g, i) => {
-      const t = el("button", null, `${g.label} (${g.items.length})`);
+  function openProject(p, i) {
+    $("p-crumb").textContent = p.title || p.slug;
+    $("p-index").textContent = `Project ${pad(i + 1)} / ${pad(projects.length)}`;
+    $("p-title").textContent = p.title || p.slug;
+    $("p-desc").textContent = p.description || "";
+    const facts = $("p-facts"); facts.innerHTML = "";
+    [["Role", p.role], ["Location", p.location], ["Year", p.year], ["Client", p.client]]
+      .filter(([, v]) => v)
+      .forEach(([k, v]) => { const d = el("div"); d.append(el("dt", null, k), el("dd", null, v)); facts.append(d); });
+    const tabs = $("p-tabs"); tabs.innerHTML = "";
+    Object.values(p.galleries).forEach((g, j) => {
+      const t = el("button", null, g.label);
+      t.append(el("span", "n", g.items.length));
       t.onclick = () => {
         [...tabs.children].forEach((c) => c.classList.remove("on"));
         t.classList.add("on");
         showGallery(g.items);
       };
       tabs.append(t);
-      if (i === 0) t.click();
+      if (j === 0) t.click();
     });
-    modal.hidden = false;
+    page.hidden = false; page.scrollTop = 0;
     document.body.style.overflow = "hidden";
   }
   function showGallery(items) {
     current = items;
-    const gal = $("m-gallery"); gal.innerHTML = "";
+    const gal = $("p-gallery"); gal.innerHTML = "";
     items.forEach((it, i) => {
       const t = bg(el("button", "thumb"), it.thumb);
+      t.style.animationDelay = `${Math.min(i, 12) * 40}ms`;
       t.onclick = () => openViewer(i);
       gal.append(t);
     });
   }
-  const closeModal = () => { modal.hidden = true; document.body.style.overflow = ""; };
-  $("modal-close").onclick = closeModal;
-  modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+  const closeProject = () => { page.hidden = true; document.body.style.overflow = ""; };
+  $("p-close").onclick = closeProject;
 
-  // full-screen viewer
+  // viewer
   const viewer = $("viewer");
   let idx = 0;
-  function openViewer(i) { idx = i; viewer.hidden = false; render(); }
+  const openViewer = (i) => { idx = i; viewer.hidden = false; render(); };
   function render() {
-    $("v-img").src = current[idx].full;
-    $("v-count").textContent = `${idx + 1} / ${current.length}`;
+    const img = $("v-img");
+    img.style.animation = "none"; void img.offsetWidth; img.style.animation = "";
+    img.src = current[idx].full;
+    $("v-count").textContent = `${pad(idx + 1)} / ${pad(current.length)}`;
+    // preload neighbours
+    [1, -1].forEach((d) => { new Image().src = current[(idx + d + current.length) % current.length].full; });
   }
   const step = (d) => { idx = (idx + d + current.length) % current.length; render(); };
   $("v-prev").onclick = () => step(-1);
   $("v-next").onclick = () => step(1);
   $("v-close").onclick = () => { viewer.hidden = true; };
+  viewer.onclick = (e) => { if (e.target === viewer) viewer.hidden = true; };
+  let touchX = null;
+  viewer.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener("touchend", (e) => {
+    if (touchX == null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    touchX = null;
+  });
 
   document.addEventListener("keydown", (e) => {
     const k = e.key.toLowerCase();
@@ -100,9 +142,9 @@
       if (k === "escape") viewer.hidden = true;
       else if (k === "arrowright") step(1);
       else if (k === "arrowleft") step(-1);
-    } else if (!modal.hidden && k === "escape") closeModal();
+    } else if (!page.hidden && k === "escape") closeProject();
   });
-  // no right-click / drag on the work (the CV link stays normal)
-  document.addEventListener("contextmenu", (e) => { if (!e.target.closest("#cv-btn")) e.preventDefault(); });
+  // no right-click / drag on the work (the CV links stay normal)
+  document.addEventListener("contextmenu", (e) => { if (!e.target.closest(".cv-btn")) e.preventDefault(); });
   document.addEventListener("dragstart", (e) => e.preventDefault());
 })();

@@ -12,7 +12,7 @@ import shutil
 from pathlib import Path
 
 import pymupdf
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageStat
 
 ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
@@ -25,22 +25,21 @@ QUALITY = 78
 
 
 def watermark(im: Image.Image, text: str) -> Image.Image:
+    """Small, discreet signature in the bottom-right corner (like a photographer's)."""
     im = im.convert("RGBA")
     w, h = im.size
-    size = max(16, int(min(w, h) / 24))
+    size = max(12, int(min(w, h) / 45))
     font = ImageFont.load_default(size=size)
-    layer = Image.new("RGBA", (w * 2, h * 2), (0, 0, 0, 0))
+    layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    step_x = int(d.textlength(text, font=font) + size * 3)
-    step_y = size * 5
-    for row, y in enumerate(range(0, h * 2, step_y)):
-        offset = (row % 2) * step_x // 2
-        for x in range(-step_x, w * 2, step_x):
-            d.text((x + offset, y), text, font=font, fill=(255, 255, 255, 80),
-                   stroke_width=max(1, size // 18), stroke_fill=(0, 0, 0, 80))
-    layer = layer.rotate(30, resample=Image.BICUBIC)
-    left, top = (layer.width - w) // 2, (layer.height - h) // 2
-    layer = layer.crop((left, top, left + w, top + h))
+    text = f"© {text}"
+    tw = d.textlength(text, font=font)
+    pad = size * 2
+    x, y = w - tw - pad, h - size * 1.4 - pad
+    box = (int(x), int(y), w, h)
+    bright = ImageStat.Stat(im.convert("L").crop(box)).mean[0] > 140
+    fill = (40, 40, 40, 150) if bright else (255, 255, 255, 170)
+    d.text((x, y), text, font=font, fill=fill)
     return Image.alpha_composite(im, layer).convert("RGB")
 
 
@@ -58,10 +57,10 @@ def source_images(folder: Path):
                     yield Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
 
 
-def save(im: Image.Image, path: Path, side: int, mark: str):
+def save(im: Image.Image, path: Path, side: int, mark: str | None):
     im = im.copy()
     im.thumbnail((side, side))
-    watermark(im, mark).save(path, "WEBP", quality=QUALITY)
+    (watermark(im, mark) if mark else im).save(path, "WEBP", quality=QUALITY)
 
 
 def build():
@@ -94,7 +93,7 @@ def build():
             for i, im in enumerate(source_images(pdir / cat), 1):
                 name = f"{cat}-{i:02d}"
                 save(im, out / f"{name}.webp", MAX_SIDE, mark)
-                save(im, out / f"{name}-t.webp", THUMB_SIDE, mark)
+                save(im, out / f"{name}-t.webp", THUMB_SIDE, None)
                 items.append({"full": f"media/{slug}/{name}.webp",
                               "thumb": f"media/{slug}/{name}-t.webp"})
             if items:

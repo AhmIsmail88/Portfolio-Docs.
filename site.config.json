@@ -1,11 +1,17 @@
 {
   "name": "Your Name",
   "title": "Architectural & Shop Drawing Engineer",
+  "tagline": "Turning design intent into buildable, coordinated drawings and delivering them on site.",
   "location": "Cairo, Egypt",
   "about": "Write two or three lines about yourself here: your experience, the kind of projects you work on, and what you are good at.",
-  "skills": ["AutoCAD", "Revit", "3ds Max", "SketchUp", "Shop Drawings", "Site Supervision"],
+  "stats": [
+    { "value": "5+", "label": "Years of experience" },
+    { "value": "30+", "label": "Projects delivered" },
+    { "value": "1,000+", "label": "Drawings issued" }
+  ],
+  "skills": ["AutoCAD", "Revit", "3ds Max", "SketchUp", "Navisworks", "Shop Drawings", "Coordination", "Site Supervision"],
   "email": "you@example.com",
   "phone": "",
   "linkedin": "",
-  "watermark": "Your Name - Portfolio"
+  "watermark": "Your Name"
 }

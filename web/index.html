@@ -4,57 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0d0f">
 <title>Portfolio</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
+
+<nav class="top" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#"><span class="mark" id="initials"></span><span id="brand-name"></span></a>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn btn-sm cv-btn" download hidden>Download CV</a>
+  </div>
+</nav>
+
 <header class="hero">
-  <div class="wrap">
-    <p class="eyebrow" id="location"></p>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow"><span class="dot"></span><span id="location"></span></p>
     <h1 id="name"></h1>
     <p class="role" id="title"></p>
+    <p class="tagline" id="tagline"></p>
     <div class="actions">
-      <a class="btn primary" id="cv-btn" download hidden>Download CV</a>
-      <a class="btn" href="#projects">View work</a>
+      <a class="btn btn-accent cv-btn" download hidden>Download CV <span class="arrow">↓</span></a>
+      <a class="btn btn-ghost" href="#work">View projects <span class="arrow">→</span></a>
     </div>
-    <ul class="contact" id="contact"></ul>
+    <dl class="stats" id="stats"></dl>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="about">
-    <h2>About</h2>
-    <p id="about"></p>
-    <ul class="skills" id="skills"></ul>
+<main>
+  <section id="work" class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <h2>Selected work</h2>
+      <span class="sec-meta" id="count"></span>
+    </div>
+    <div class="projects" id="grid"></div>
   </section>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="grid" id="grid"></div>
+  <section id="about" class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <h2>About</h2>
+    </div>
+    <div class="about reveal">
+      <p class="lead" id="about-text"></p>
+      <div>
+        <h3 class="label">Tools &amp; expertise</h3>
+        <ul class="skills" id="skills"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <h2>Contact</h2>
+    </div>
+    <div class="contact reveal">
+      <p class="big">Let's build something<br>together.</p>
+      <a class="mail" id="mail"></a>
+      <ul class="contact-list" id="contact-list"></ul>
+    </div>
   </section>
 </main>
 
-<footer class="wrap foot"><span id="foot"></span></footer>
+<footer class="wrap foot">
+  <span id="foot"></span>
+  <a href="#top">Back to top ↑</a>
+</footer>
 
-<div class="modal" id="modal" hidden>
-  <div class="sheet">
-    <button class="close" id="modal-close" aria-label="Close">&times;</button>
-    <h3 id="m-title"></h3>
-    <p class="meta" id="m-meta"></p>
-    <p id="m-desc"></p>
-    <div class="tabs" id="m-tabs"></div>
-    <div class="gallery" id="m-gallery"></div>
+<!-- project page -->
+<div class="project" id="project" hidden>
+  <div class="p-bar">
+    <button class="back" id="p-close"><span>←</span> All projects</button>
+    <span class="p-crumb" id="p-crumb"></span>
+  </div>
+  <div class="p-body wrap">
+    <div class="p-head">
+      <div>
+        <p class="eyebrow" id="p-index"></p>
+        <h2 id="p-title"></h2>
+        <p class="p-desc" id="p-desc"></p>
+      </div>
+      <dl class="p-facts" id="p-facts"></dl>
+    </div>
+    <div class="tabs" id="p-tabs" role="tablist"></div>
+    <div class="gallery" id="p-gallery"></div>
   </div>
 </div>
 
+<!-- image viewer -->
 <div class="viewer" id="viewer" hidden>
-  <button class="close" id="v-close" aria-label="Close">&times;</button>
-  <button class="nav prev" id="v-prev" aria-label="Previous">&#8249;</button>
+  <div class="v-top">
+    <span id="v-count"></span>
+    <button class="icon" id="v-close" aria-label="Close">✕</button>
+  </div>
+  <button class="nav prev" id="v-prev" aria-label="Previous">←</button>
   <div class="frame"><img id="v-img" alt=""><div class="shield"></div></div>
-  <button class="nav next" id="v-next" aria-label="Next">&#8250;</button>
-  <p class="count" id="v-count"></p>
+  <button class="nav next" id="v-next" aria-label="Next">→</button>
 </div>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
