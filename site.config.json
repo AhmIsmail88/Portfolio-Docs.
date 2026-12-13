@@ -13,5 +13,6 @@
   "email": "you@example.com",
   "phone": "",
   "linkedin": "",
-  "watermark": "Your Name"
+  "watermark": "Your Name",
+  "cv_url": ""
 }

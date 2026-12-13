@@ -26,7 +26,17 @@
     d.append(el("dt", null, st.value), el("dd", null, st.label));
     $("stats").append(d);
   });
-  if (data.cv) document.querySelectorAll(".cv-btn").forEach((b) => { b.href = data.cv; b.hidden = false; });
+  // CV: a live Google Docs / Drive link (always the latest version) wins over cv/*.pdf in the repo
+  const liveCv = (url) => {
+    if (!url) return null;
+    const id = (url.match(/\/d\/([\w-]+)/) || url.match(/[?&]id=([\w-]+)/) || [])[1];
+    if (!id) return url;
+    if (url.includes("docs.google.com/document")) return `https://docs.google.com/document/d/${id}/export?format=pdf`;
+    if (url.includes("drive.google.com")) return `https://drive.google.com/uc?export=download&id=${id}`;
+    return url;
+  };
+  const cvHref = liveCv(s.cv_url) || data.cv;
+  if (cvHref) document.querySelectorAll(".cv-btn").forEach((b) => { b.href = cvHref; b.hidden = false; });
 
   const top = $("top");
   const onScroll = () => top.classList.toggle("scrolled", scrollY > 20);
